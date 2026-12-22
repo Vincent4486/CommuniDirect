@@ -1,0 +1,1 @@
+Long term storage for client and cache storage for server.

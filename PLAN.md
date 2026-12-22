@@ -1,48 +1,40 @@
 # CommuniDirect Refactor Plan
 
-## What a Communication App SHOULD look like:
-
-So essentially, this thing should first have long text and short text support
-instant response
-privacy end2end encrypt
-long term storage
-file attachment
-easy ui & multiple device
-optional centralized servers
-contacts
-unified recipient id
-allow non-friend people to send
-global posts & subscription recieve
-group chats
-voice streaming
-
-## Current disadvantages of current
-
-Overlly sociallized setup
-No long text support besides email
-no long term storage
-no decentralized option
-unique id per platform
-no  voice support for some
+- Overlly sociallized setup
+- No long text support besides email
+- No long term storage
+- No decentralized option
+- Unique id per platform
+- No voice support for some
 
 **Overall: Not one platform can have all requirements and maintain only as communication without social.**
 
 ## Advantages of CommuniDirect
 
-long text and short text support
-instant response
-privacy end2end encrypt
-long term storage
-file attachment
-easy ui & multiple device
-optional centralized servers
-contacts
-unified recipient id
-allow non-friend people to send
-global posts & subscription recieve
-group chats
-voice streaming
-different profiles for different people
+- Long text and short text support
+- Instant response
+- Privacy end2end encrypt
+- Long term storage
+- File attachment
+- Easy ui & multiple device
+- Optional centralized servers
+- Contacts
+- Unified recipient id
+- Allow non-friend people to send
+- Global posts & subscription recieve
+- Group chats
+- Voice streaming
+- Different profiles for different people
 
 **Everything combined in one, with privacy**
 
+## Supported transport methods
+
+- Private centralized server to store only the messages, recipient connects to own server and fetch message, sender place message on recipient server.
+- P2P single message and WireGuard stream / group messages.
+- P2P and P2Server fountain transfer protocol.
+
+## Encryption methods
+
+- ChaCha20-Poly1305 with single use password
+- MLDSA44-ED25519 long term encryption
