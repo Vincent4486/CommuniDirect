@@ -9,7 +9,7 @@ const interface = @import("interface/interface.zig");
 pub export fn cd_module_init() callconv(.c) c_int {
     identity.cd_identity_initialize();
     crypto.cd_crypto_initialize();
-    storage.cd_storage_initialize();
+    storage.cd_storage_initialize(.client_long_term) catch return 1;
     transport.cd_transport_initialize();
     server.cd_server_initialize();
     voice.cd_voice_initialize();
