@@ -46,3 +46,7 @@ docs/
 
 ### Other files ###
 communidirect.properties
+
+### Zig files ###
+zig-out
+.zig-cache
