@@ -3,6 +3,8 @@ const build_options = @import("build_options");
 
 const ModuleInit = *const fn () callconv(.c) c_int;
 
+// The executable only has a small piece of code that calls the init function of the
+// shared library.
 pub fn main(init: std.process.Init) !void {
     const allocator = init.gpa;
     const exe_dir = try std.process.executableDirPathAlloc(init.io, allocator);
