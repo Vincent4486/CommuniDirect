@@ -5,12 +5,34 @@ pub const CDStorageRole = enum(i8) {
     server_cache = 2,
 };
 
+pub const CDStorageCategory = enum(i8) {
+    message = 1,
+    file = 2,
+    large_file = 3,
+};
+
+pub const CDStorageType = enum(i8) {
+    cache = 1,
+    long_term = 2,
+};
+
 pub const CDStorageHealth = struct {
     up: bool = false,
     healthy: bool = false,
     used_bytes: u64 = 0,
     capacity_bytes: u64 = 0,
     item_count: usize = 0,
+};
+
+pub const CDStorageItem = struct {
+    type: CDStorageType = .cache,
+    category: CDStorageCategory = .message,
+    data: []const u8 = &.{},
+
+    pub fn deinit(self: *CDStorageItem, allocator: std.mem.Allocator) void {
+        allocator.free(self.data);
+        self.* = .{};
+    }
 };
 
 pub fn cd_storage_initialize(storage_role: CDStorageRole) !void {
@@ -21,16 +43,16 @@ pub fn cd_storage_health() CDStorageHealth {
     return .{};
 }
 
-pub fn cd_storage_push(key: []const u8, data: []const u8) !void {
+pub fn cd_storage_push(key: [16]u8, item: CDStorageItem) !void {
     _ = key;
-    _ = data;
+    _ = item;
     return error.NotImplemented;
 }
 
 pub fn cd_storage_pop(
     allocator: std.mem.Allocator,
-    key: []const u8,
-) !?[]u8 {
+    key: [16]u8,
+) !?CDStorageItem {
     _ = allocator;
     _ = key;
     return error.NotImplemented;
