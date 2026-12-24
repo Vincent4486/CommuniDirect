@@ -1,59 +1,57 @@
 const std = @import("std");
 
-pub const CDStorageRole = enum(i8) {
+const StorageItem = struct {
+    type: CD_StorageType = .cache,
+    category: CD_StorageCategory = .message,
+    key: [16]u8 = 0,
+};
+
+pub const CD_StorageRole = enum(i8) {
     client_long_term = 1,
     server_cache = 2,
 };
 
-pub const CDStorageCategory = enum(i8) {
+pub const CD_StorageCategory = enum(i8) {
     message = 1,
     file = 2,
     large_file = 3,
 };
 
-pub const CDStorageType = enum(i8) {
+pub const CD_StorageType = enum(i8) {
     cache = 1,
     long_term = 2,
 };
 
-pub const CDStorageHealth = struct {
-    up: bool = false,
-    healthy: bool = false,
-    used_bytes: u64 = 0,
-    capacity_bytes: u64 = 0,
-    item_count: usize = 0,
-};
-
-pub const CDStorageItem = struct {
-    type: CDStorageType = .cache,
-    category: CDStorageCategory = .message,
-    data: []const u8 = &.{},
-
-    pub fn deinit(self: *CDStorageItem, allocator: std.mem.Allocator) void {
-        allocator.free(self.data);
-        self.* = .{};
-    }
-};
-
-pub fn cd_storage_initialize(storage_role: CDStorageRole) !void {
+// Initalizes the corresponding storage providers given the role.
+// It will raise an error on failure.
+pub fn CD_storage_initialize(storage_role: CD_StorageRole) !void {
     _ = storage_role;
 }
 
-pub fn cd_storage_health() CDStorageHealth {
-    return .{};
-}
-
-pub fn cd_storage_push(key: [16]u8, item: CDStorageItem) !void {
-    _ = key;
-    _ = item;
+// Receives the type, category and data it wants to store and returns the key
+// to fetch data.
+//
+// It will package stuff into a CDStorageItem and put into array, data will be
+// passed to the specific storage handler to store with the key.
+pub fn cd_storage_push(storage_type: CD_StorageType, storage_category: CD_StorageCategory, data: []const u8) ![16]u8 {
+    _ = storage_type;
+    _ = storage_category;
+    _ = data;
     return error.NotImplemented;
 }
 
+// Receives the allocator and the key to retrieve the data and whether to remove
+// the data from the array and returns a pointer to the data.
+//
+// Goes to the array to find the key and fetches the data from the specific
+// storage provider.
 pub fn cd_storage_pop(
     allocator: std.mem.Allocator,
     key: [16]u8,
-) !?CDStorageItem {
+    remove: bool,
+) []const u8 {
     _ = allocator;
     _ = key;
+    _ = remove;
     return error.NotImplemented;
 }
