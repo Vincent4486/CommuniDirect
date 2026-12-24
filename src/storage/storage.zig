@@ -1,9 +1,16 @@
 const std = @import("std");
 
+const cache = @import("cache.zig");
+const file = @import("file.zig");
+const large_file = @import("large_file.zig");
+const longterm = @import("longterm.zig");
+
+const STORAGE_CAPACITY: usize = 1024;
+
 const StorageItem = struct {
     type: CD_StorageType = .cache,
     category: CD_StorageCategory = .message,
-    key: [16]u8 = 0,
+    key: [16]u8 = @splat(0),
 };
 
 pub const CD_StorageRole = enum(i8) {
@@ -22,10 +29,22 @@ pub const CD_StorageType = enum(i8) {
     long_term = 2,
 };
 
+var s_StorageItems: []StorageItem = &.{};
+
 // Initalizes the corresponding storage providers given the role.
 // It will raise an error on failure.
 pub fn CD_storage_initialize(storage_role: CD_StorageRole) !void {
     _ = storage_role;
+
+    if (s_StorageItems.len == 0) {
+        s_StorageItems = try std.heap.page_allocator.alloc(StorageItem, STORAGE_CAPACITY);
+        @memset(s_StorageItems, .{});
+    }
+
+    try cache._cd_storage_cache_initialize();
+    try file._cd_storage_file_initialize();
+    try large_file._cd_storage_large_file_initialize();
+    try longterm._cd_storage_longterm_initialize();
 }
 
 // Receives the type, category and data it wants to store and returns the key
@@ -53,5 +72,5 @@ pub fn cd_storage_pop(
     _ = allocator;
     _ = key;
     _ = remove;
-    return error.NotImplemented;
+    @panic("NotImplemented");
 }
