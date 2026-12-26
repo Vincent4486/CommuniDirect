@@ -41,7 +41,6 @@ pub fn build(b: *std.Build) void {
     });
     b.getInstallStep().dependOn(&install_exe.step);
 
-    b.installFile("include/communidirect/module.h", "include/communidirect/module.h");
     b.installFile("LICENSE", "share/doc/CommuniDirect/LICENSE");
     b.installFile("README.MD", "share/doc/CommuniDirect/README.MD");
 
